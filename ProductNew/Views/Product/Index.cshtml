@@ -1,0 +1,90 @@
+﻿<h3>Product CRUD</h3>
+
+<input type="hidden" id="productId" value="0" />
+
+Product Name:
+<input type="text" id="productName" />
+
+Price:
+<input type="number" id="price" />
+<button onclick="save()">Save</button>
+<hr />
+
+<table border="1">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Edit</th>
+            <th>Delete</th>
+        </tr>
+    </thead>
+    <tbody id="tbl"></tbody>
+</table>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+
+<script>
+    $(document).ready(function () {
+        loadProducts();
+    });
+
+    function loadProducts() {
+        $.ajax({
+            url: "/Product/Get",
+            type: "GET",
+            dataType: "json",
+            success: function (data) {
+                $("#tbl").empty();
+
+                $.each(data, function (i, x) {
+                    $("#tbl").append(`
+                        <tr>
+                            <td>${x.productName}</td>
+                            <td>${x.price}</td>
+                            <td>
+                                <button onclick="edit(${x.productId}, '${x.productName}', ${x.price})">
+                                    Edit
+                                </button>
+                            </td>
+                            <td>
+                                <button onclick="remove(${x.productId})">
+                                    Delete
+                                </button>
+                            </td>
+                        </tr>
+                    `);
+                });
+            }
+        });
+    }
+
+    function save() {
+        $.post("/Product/Save", {
+            productId: $("#productId").val(),
+            productName: $("#productName").val(),
+            price: $("#price").val()
+        }, function () {
+            clearForm();
+            loadProducts();
+        });
+    }
+
+    function edit(id, name, price) {
+        $("#productId").val(id);
+        $("#productName").val(name);
+        $("#price").val(price);
+    }
+
+    function remove(id) {
+        $.post("/Product/Delete", { id: id }, function () {
+            loadProducts();
+        });
+    }
+
+    function clearForm() {
+        $("#productId").val(0);
+        $("#productName").val("");
+        $("#price").val("");
+    }
+</script>

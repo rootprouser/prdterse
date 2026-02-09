@@ -1,0 +1,43 @@
+﻿<h2>Login</h2>
+
+<table>
+    <tr>
+        <td>Email</td>
+        <td><input type="text" id="email" /></td>
+    </tr>
+    <tr>
+        <td>Password</td>
+        <td><input type="password" id="password" /></td>
+    </tr>
+    <tr>
+        <td colspan="2">
+            <button onclick="login()">Login</button>
+        </td>
+    </tr>
+    <tr>
+        <td colspan="2">
+            <a href="/Home/Register">Register</a>
+        </td>
+    </tr>
+</table>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script>
+    function login() {
+        $.ajax({
+            type: "POST",
+            url: "/Home/Login",
+            data: {
+                email: $('#email').val(),
+                password: $('#password').val()
+            },
+            success: function (res) {
+                if (res.isSuccess) {
+                    window.location.href = "/Product/Index";
+                } else {
+                    alert("Unauthorised");
+                }
+            }
+        });
+    }
+</script>

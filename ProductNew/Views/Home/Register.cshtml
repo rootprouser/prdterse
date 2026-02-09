@@ -1,0 +1,40 @@
+﻿<h2>Register</h2>
+
+<table>
+    <tr>
+        <td>Email</td>
+        <td><input type="text" id="email" /></td>
+    </tr>
+    <tr>
+        <td>Password</td>
+        <td><input type="password" id="password" /></td>
+    </tr>
+    <tr>
+        <td colspan="2">
+            <button onclick="register()">Register</button>
+        </td>
+    </tr>
+    <tr>
+        <td colspan="2">
+            <a href="/Home/Login">Login</a>
+        </td>
+    </tr>
+</table>
+
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+<script>
+    function register() {
+        $.ajax({
+            type: "POST",
+            url: "/Home/Register",
+            data: {
+                email: $('#email').val(),
+                password: $('#password').val()
+            },
+            success: function (res) {
+                alert(res.message);
+                window.location.href = "/Home/Login";
+            }
+        });
+    }
+</script>
